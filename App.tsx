@@ -1,45 +1,30 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import Login from "./src/app/pages/Login";
+import SignUp from './src/app/pages/SignUp';
+import { GluestackUIProvider } from '@gluestack-ui/themed';
+import { config } from "@gluestack-ui/config";
+import Home from './src/app/pages/Home';
+import AllExpenses from './src/app/pages/AllExpenses';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+ const Stack=createNativeStackNavigator();
+function App():React.JSX.Element{
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+return (
+  <NavigationContainer>
+    <Stack.Navigator>
+       <Stack.Screen options={{'headerTitleAlign':'center'}} name="SignUp" component={SignUp}/>
+      <Stack.Screen options={{'headerTitleAlign':'center'}} name="Login" component={Login}/>
+      <Stack.Screen options={{'headerTitleAlign':'center'}} name="Home" component={Home}/>
+      <Stack.Screen 
+          name="AllExpenses" 
+          component={AllExpenses} 
+          options={{ title: 'Transaction History' }} 
+        />
+       </Stack.Navigator>
+  </NavigationContainer>
+);
 
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;
